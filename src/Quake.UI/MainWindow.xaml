@@ -38,6 +38,7 @@
                     </UniformGrid>
                     <TextBlock Text="GPU telemetry" FontSize="15" FontWeight="SemiBold" Margin="0,22,0,10"/>
                     <TextBlock x:Name="GpuExtraText" Text="Temperature and clock: waiting for NVIDIA telemetry…" Foreground="#A5A6B4" TextWrapping="Wrap" FontSize="12"/>
+                    <TextBlock x:Name="DxgiMemoryText" Text="DXGI memory budget: waiting…" Foreground="#A5A6B4" TextWrapping="Wrap" FontSize="12" Margin="0,8,0,0"/>
                     <TextBlock Text="CPU cores" FontSize="15" FontWeight="SemiBold" Margin="0,20,0,10"/>
                     <TextBlock x:Name="CoreText" Text="Collecting per-core data…" Foreground="#A5A6B4" TextWrapping="Wrap" FontSize="12"/>
                 </StackPanel>
