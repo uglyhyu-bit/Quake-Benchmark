@@ -16,6 +16,8 @@ public sealed class PresentMonCapture : IDisposable
 {
     private Process? _process;
     private string? _csvPath;
+    private string? _presentMonPath;
+    private const string SessionName = "QuakeLauncherFrameCapture";
     public bool IsRunning => _process is { HasExited: false };
 
     public void Start(string presentMonPath, string targetExecutablePath, string outputCsvPath)
@@ -32,6 +34,8 @@ public sealed class PresentMonCapture : IDisposable
             CreateNoWindow = true,
             WindowStyle = ProcessWindowStyle.Hidden
         };
+        start.ArgumentList.Add("--session_name");
+        start.ArgumentList.Add(SessionName);
         start.ArgumentList.Add("--process_name");
         start.ArgumentList.Add(Path.GetFileName(targetExecutablePath));
         start.ArgumentList.Add("--output_file");
@@ -40,6 +44,7 @@ public sealed class PresentMonCapture : IDisposable
         start.ArgumentList.Add("--date_time");
 
         _csvPath = outputCsvPath;
+        _presentMonPath = presentMonPath;
         _process = Process.Start(start) ?? throw new InvalidOperationException("PresentMon could not be started.");
     }
 
@@ -48,7 +53,19 @@ public sealed class PresentMonCapture : IDisposable
         var process = _process ?? throw new InvalidOperationException("No PresentMon capture is active.");
         if (!process.HasExited)
         {
-            process.Kill(entireProcessTree: true);
+            var stop = new ProcessStartInfo
+            {
+                FileName = _presentMonPath ?? throw new InvalidOperationException("PresentMon executable path is missing."),
+                WorkingDirectory = Path.GetDirectoryName(_presentMonPath) ?? AppContext.BaseDirectory,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                WindowStyle = ProcessWindowStyle.Hidden
+            };
+            stop.ArgumentList.Add("--session_name");
+            stop.ArgumentList.Add(SessionName);
+            stop.ArgumentList.Add("--terminate_existing_session");
+            using var stopper = Process.Start(stop) ?? throw new InvalidOperationException("Could not request a graceful PresentMon stop.");
+            await stopper.WaitForExitAsync();
             await process.WaitForExitAsync();
         }
         process.Dispose();
