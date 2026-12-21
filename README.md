@@ -1,6 +1,6 @@
-# Quake Launcher
+# Quake Benchmark
 
-Windows x64 launcher and diagnostics toolkit focused on measurable performance and smoother gameplay.
+Windows x64 in-game performance analysis and diagnostics tool for measuring frame pacing and identifying system bottlenecks.
 
 ## Quake Benchmark 2.0 — development baseline
 
@@ -44,4 +44,4 @@ Open `QuakeLauncher.sln` in Visual Studio 2022 with the .NET 10 SDK and .NET des
 dotnet build QuakeLauncher.sln -c Release
 ```
 
-GitHub Actions publishes a self-contained Windows x64 artifact on pushes to `main`.
+GitHub Actions publishes a self-contained Windows x64 Quake Benchmark artifact on pushes to `main`.
