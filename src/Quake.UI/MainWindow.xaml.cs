@@ -6,6 +6,7 @@ namespace Quake.UI;
 public partial class MainWindow : System.Windows.Window
 {
     private readonly SystemTelemetry _telemetry = new();
+    private readonly BenchmarkRecorder _recorder = new();
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
 
     public MainWindow()
@@ -21,6 +22,11 @@ public partial class MainWindow : System.Windows.Window
         try
         {
             var data = _telemetry.Read();
+            _recorder.Add(data);
+            BenchmarkStatusText.Text = _recorder.IsRecording
+                ? $"Recording · {_recorder.SampleCount} samples"
+                : $"Not recording · {_recorder.SampleCount} samples";
+            ExportButton.IsEnabled = _recorder.SampleCount > 0;
             CpuText.Text = data.CpuPercent < 0 ? "—" : $"{data.CpuPercent:0}%";
             CpuDetail.Text = data.CorePercent.Length == 0 ? "Per-core counters unavailable" : $"{data.CorePercent.Length} logical processors";
             GpuText.Text = data.GpuPercent < 0 ? "—" : $"{data.GpuPercent:0}%";
@@ -41,6 +47,47 @@ public partial class MainWindow : System.Windows.Window
         {
             UpdatedText.Text = "Telemetry error";
             CoreText.Text = ex.Message;
+        }
+    }
+
+    private void RecordButton_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (_recorder.IsRecording)
+        {
+            _recorder.Stop();
+            RecordButton.Content = "Start recording";
+        }
+        else
+        {
+            _recorder.Start();
+            RecordButton.Content = "Stop recording";
+        }
+
+        BenchmarkStatusText.Text = _recorder.IsRecording ? "Recording · waiting for samples" : "Recording stopped";
+        ExportButton.IsEnabled = _recorder.SampleCount > 0;
+    }
+
+    private void ExportButton_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (_recorder.SampleCount == 0) return;
+
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Title = "Export Quake benchmark",
+            FileName = $"Quake-Benchmark-{DateTime.Now:yyyyMMdd-HHmmss}.csv",
+            Filter = "CSV file (*.csv)|*.csv",
+            DefaultExt = ".csv"
+        };
+
+        if (dialog.ShowDialog(this) != true) return;
+        try
+        {
+            System.IO.File.WriteAllText(dialog.FileName, _recorder.BuildCsv(), new System.Text.UTF8Encoding(true));
+            BenchmarkStatusText.Text = $"Exported {_recorder.SampleCount} samples";
+        }
+        catch (Exception ex)
+        {
+            BenchmarkStatusText.Text = $"Export failed: {ex.Message}";
         }
     }
 }
