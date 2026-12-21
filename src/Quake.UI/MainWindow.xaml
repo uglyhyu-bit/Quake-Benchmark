@@ -12,7 +12,7 @@
                 <TextBlock Text="Performance centre · Live diagnostics" Foreground="#9294A3" FontSize="13"/>
             </StackPanel>
             <Border DockPanel.Dock="Right" Background="#20212D" CornerRadius="14" Padding="14,8" VerticalAlignment="Center">
-                <TextBlock Text="BENCHMARK · V0.4" Foreground="#B9B3FF" FontSize="11" FontWeight="SemiBold"/>
+                <TextBlock Text="BENCHMARK · V0.5" Foreground="#B9B3FF" FontSize="11" FontWeight="SemiBold"/>
             </Border>
         </DockPanel>
         <Grid Grid.Row="2">
@@ -38,7 +38,7 @@
                     </UniformGrid>
                     <TextBlock Text="GPU telemetry" FontSize="15" FontWeight="SemiBold" Margin="0,22,0,10"/>
                     <TextBlock x:Name="GpuExtraText" Text="Temperature and clock: waiting for NVIDIA telemetry…" Foreground="#A5A6B4" TextWrapping="Wrap" FontSize="12"/>
-                    <TextBlock x:Name="DxgiMemoryText" Text="DXGI memory budget: waiting…" Foreground="#A5A6B4" TextWrapping="Wrap" FontSize="12" Margin="0,8,0,0"/>
+                    <TextBlock x:Name="DxgiMemoryText" Text="DXGI local VRAM budget: waiting…" Foreground="#A5A6B4" TextWrapping="Wrap" FontSize="12" Margin="0,8,0,0"/>
                     <TextBlock Text="CPU cores" FontSize="15" FontWeight="SemiBold" Margin="0,20,0,10"/>
                     <TextBlock x:Name="CoreText" Text="Collecting per-core data…" Foreground="#A5A6B4" TextWrapping="Wrap" FontSize="12"/>
                 </StackPanel>
@@ -82,7 +82,7 @@
             </Border>
         </Grid>
         <DockPanel Grid.Row="3" Margin="2,18,2,0">
-            <TextBlock Text="QUAKE LAUNCHER / BENCHMARK V0.4" Foreground="#686B7A" FontSize="10"/>
+            <TextBlock Text="QUAKE LAUNCHER / BENCHMARK V0.5" Foreground="#686B7A" FontSize="10"/>
             <TextBlock DockPanel.Dock="Right" Text="Windows x64" Foreground="#686B7A" FontSize="10"/>
         </DockPanel>
     </Grid>
