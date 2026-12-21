@@ -9,6 +9,7 @@ public sealed record FrameCaptureSummary(
     int FrameCount,
     double AverageFps,
     double OnePercentLowFps,
+    double PointOnePercentLowFps,
     double AverageFrameTimeMs,
     double P99FrameTimeMs,
     double MedianFrameTimeMs,
@@ -110,6 +111,8 @@ public sealed class PresentMonCapture : IDisposable
         var fps = 1000d / averageFrameTime;
         var slowestCount = Math.Max(1, (int)Math.Ceiling(frameTimes.Count * 0.01));
         var onePercentLow = frameTimes.OrderByDescending(ms => ms).Take(slowestCount).Select(ms => 1000d / ms).Average();
+        var pointOneCount = Math.Max(1, (int)Math.Ceiling(frameTimes.Count * 0.001));
+        var pointOnePercentLow = frameTimes.OrderByDescending(ms => ms).Take(pointOneCount).Select(ms => 1000d / ms).Average();
         var p99Index = Math.Clamp((int)Math.Ceiling(sorted.Length * 0.99) - 1, 0, sorted.Length - 1);
         var median = sorted.Length % 2 == 0
             ? (sorted[sorted.Length / 2 - 1] + sorted[sorted.Length / 2]) / 2d
@@ -126,7 +129,7 @@ public sealed class PresentMonCapture : IDisposable
                 ? $"Frequent frame-time spikes: {stutterFrames:N0} frames ({stutterPercent:0.0}%) exceeded {stutterThresholdMs:0.0} ms."
                 : $"Occasional frame-time spikes: {stutterFrames:N0} frames ({stutterPercent:0.0}%) exceeded {stutterThresholdMs:0.0} ms.";
 
-        return new FrameCaptureSummary(frameTimes.Count, fps, onePercentLow, averageFrameTime,
+        return new FrameCaptureSummary(frameTimes.Count, fps, onePercentLow, pointOnePercentLow, averageFrameTime,
             sorted[p99Index], median, worst, stutterFrames, stutterPercent, assessment, path);
     }
 
