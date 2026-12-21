@@ -173,7 +173,7 @@ public partial class MainWindow : System.Windows.Window
         try
         {
             var result = await _presentMon.StopAsync();
-            FrameSummaryText.Text = $"Average FPS {result.AverageFps:0.0} · 1% Low {result.OnePercentLowFps:0.0}\nAverage {result.AverageFrameTimeMs:0.00} ms · Median {result.MedianFrameTimeMs:0.00} ms\nP99 {result.P99FrameTimeMs:0.00} ms · Worst {result.WorstFrameTimeMs:0.00} ms\nStutter candidates: {result.StutterFrameCount:N0} ({result.StutterPercent:0.0}%)";
+            FrameSummaryText.Text = $"Average FPS {result.AverageFps:0.0} · 1% Low {result.OnePercentLowFps:0.0} · 0.1% Low {result.PointOnePercentLowFps:0.0}\nAverage {result.AverageFrameTimeMs:0.00} ms · Median {result.MedianFrameTimeMs:0.00} ms\nP99 {result.P99FrameTimeMs:0.00} ms · Worst {result.WorstFrameTimeMs:0.00} ms\nStutter candidates: {result.StutterFrameCount:N0} ({result.StutterPercent:0.0}%)";
             FrameAnalysisText.Text = result.StutterAssessment;
             FrameCaptureStatusText.Text = $"Captured {result.FrameCount:N0} frames. CSV: {result.CsvPath}";
         }
