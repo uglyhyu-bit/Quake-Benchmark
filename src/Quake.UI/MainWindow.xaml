@@ -4,9 +4,7 @@
         Title="Quake Launcher" Width="1120" Height="720" MinWidth="900" MinHeight="600"
         WindowStartupLocation="CenterScreen" Background="{StaticResource BackgroundBrush}" Foreground="#F3F3F8">
     <Grid Margin="28">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/><RowDefinition Height="24"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="24"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <DockPanel>
             <StackPanel>
                 <TextBlock Text="QUAKE" FontSize="13" FontWeight="Bold" Foreground="#9C91FF"/>
@@ -14,41 +12,33 @@
                 <TextBlock Text="Performance centre · Live diagnostics" Foreground="#9294A3" FontSize="13"/>
             </StackPanel>
             <Border DockPanel.Dock="Right" Background="#20212D" CornerRadius="14" Padding="14,8" VerticalAlignment="Center">
-                <TextBlock Text="BENCHMARK · V0.1" Foreground="#B9B3FF" FontSize="11" FontWeight="SemiBold"/>
+                <TextBlock Text="BENCHMARK · V0.2" Foreground="#B9B3FF" FontSize="11" FontWeight="SemiBold"/>
             </Border>
         </DockPanel>
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions><ColumnDefinition Width="1.5*"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
             <Border Grid.Column="0" Background="{StaticResource SurfaceBrush}" CornerRadius="22" Padding="24">
                 <StackPanel>
-                    <DockPanel>
-                        <TextBlock Text="System overview" FontSize="19" FontWeight="SemiBold"/>
-                        <TextBlock x:Name="UpdatedText" DockPanel.Dock="Right" Text="Waiting…" Foreground="#777A8B" FontSize="11" VerticalAlignment="Center"/>
-                    </DockPanel>
+                    <DockPanel><TextBlock Text="System overview" FontSize="19" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="UpdatedText" DockPanel.Dock="Right" Text="Waiting…" Foreground="#777A8B" FontSize="11" VerticalAlignment="Center"/></DockPanel>
                     <TextBlock Text="Live system counters · refresh every second" Foreground="#9294A3" Margin="0,6,0,22"/>
                     <UniformGrid Columns="2">
-                        <Border Background="#222430" CornerRadius="14" Padding="16" Margin="0,0,8,8">
-                            <StackPanel><TextBlock Text="CPU" Foreground="#9294A3"/>
-                                <TextBlock x:Name="CpuText" Text="— %" FontSize="27" FontWeight="SemiBold" Margin="0,6,0,0"/>
-                                <TextBlock x:Name="CpuDetail" Text="Overall load" Foreground="#777A8B" FontSize="11"/></StackPanel>
-                        </Border>
-                        <Border Background="#222430" CornerRadius="14" Padding="16" Margin="8,0,0,8">
-                            <StackPanel><TextBlock Text="GPU" Foreground="#9294A3"/>
-                                <TextBlock x:Name="GpuText" Text="—" FontSize="27" FontWeight="SemiBold" Margin="0,6,0,0"/>
-                                <TextBlock x:Name="GpuDetail" Text="Windows 3D engine counter" Foreground="#777A8B" FontSize="11"/></StackPanel>
-                        </Border>
-                        <Border Background="#222430" CornerRadius="14" Padding="16" Margin="0,8,8,0">
-                            <StackPanel><TextBlock Text="VRAM" Foreground="#9294A3"/>
-                                <TextBlock x:Name="VramText" Text="—" FontSize="27" FontWeight="SemiBold" Margin="0,6,0,0"/>
-                                <TextBlock x:Name="VramDetail" Text="Dedicated GPU memory" Foreground="#777A8B" FontSize="11"/></StackPanel>
-                        </Border>
-                        <Border Background="#222430" CornerRadius="14" Padding="16" Margin="8,8,0,0">
-                            <StackPanel><TextBlock Text="RAM" Foreground="#9294A3"/>
-                                <TextBlock x:Name="RamText" Text="—" FontSize="27" FontWeight="SemiBold" Margin="0,6,0,0"/>
-                                <TextBlock x:Name="RamDetail" Text="System memory in use" Foreground="#777A8B" FontSize="11"/></StackPanel>
-                        </Border>
+                        <Border Background="#222430" CornerRadius="14" Padding="16" Margin="0,0,8,8"><StackPanel>
+                            <TextBlock Text="CPU" Foreground="#9294A3"/><TextBlock x:Name="CpuText" Text="— %" FontSize="27" FontWeight="SemiBold" Margin="0,6,0,0"/><TextBlock x:Name="CpuDetail" Text="Overall load" Foreground="#777A8B" FontSize="11"/>
+                        </StackPanel></Border>
+                        <Border Background="#222430" CornerRadius="14" Padding="16" Margin="8,0,0,8"><StackPanel>
+                            <TextBlock Text="GPU" Foreground="#9294A3"/><TextBlock x:Name="GpuText" Text="—" FontSize="27" FontWeight="SemiBold" Margin="0,6,0,0"/><TextBlock x:Name="GpuDetail" Text="GPU utilisation" Foreground="#777A8B" FontSize="11"/>
+                        </StackPanel></Border>
+                        <Border Background="#222430" CornerRadius="14" Padding="16" Margin="0,8,8,0"><StackPanel>
+                            <TextBlock Text="VRAM" Foreground="#9294A3"/><TextBlock x:Name="VramText" Text="—" FontSize="27" FontWeight="SemiBold" Margin="0,6,0,0"/><TextBlock x:Name="VramDetail" Text="Dedicated GPU memory" Foreground="#777A8B" FontSize="11"/>
+                        </StackPanel></Border>
+                        <Border Background="#222430" CornerRadius="14" Padding="16" Margin="8,8,0,0"><StackPanel>
+                            <TextBlock Text="RAM" Foreground="#9294A3"/><TextBlock x:Name="RamText" Text="—" FontSize="27" FontWeight="SemiBold" Margin="0,6,0,0"/><TextBlock x:Name="RamDetail" Text="System memory in use" Foreground="#777A8B" FontSize="11"/>
+                        </StackPanel></Border>
                     </UniformGrid>
-                    <TextBlock Text="CPU cores" FontSize="15" FontWeight="SemiBold" Margin="0,24,0,10"/>
+                    <TextBlock Text="GPU telemetry" FontSize="15" FontWeight="SemiBold" Margin="0,22,0,10"/>
+                    <TextBlock x:Name="GpuExtraText" Text="Temperature and clock: waiting for NVIDIA telemetry…" Foreground="#A5A6B4" TextWrapping="Wrap" FontSize="12"/>
+                    <TextBlock Text="CPU cores" FontSize="15" FontWeight="SemiBold" Margin="0,20,0,10"/>
                     <TextBlock x:Name="CoreText" Text="Collecting per-core data…" Foreground="#A5A6B4" TextWrapping="Wrap" FontSize="12"/>
                 </StackPanel>
             </Border>
@@ -61,13 +51,13 @@
                     <Border Background="#222430" CornerRadius="12" Padding="14" Margin="0,26,0,0">
                         <TextBlock Text="Safe mode: no automatic changes to game files, drivers, power settings or process priorities." Foreground="#B9B9C7" TextWrapping="Wrap" FontSize="12"/>
                     </Border>
-                    <TextBlock Text="Telemetry notes" FontSize="15" FontWeight="SemiBold" Margin="0,28,0,8"/>
-                    <TextBlock Text="GPU and VRAM readings depend on Windows performance-counter availability. A dash means the counter was not exposed by the current driver or Windows build." Foreground="#9294A3" TextWrapping="Wrap" FontSize="12"/>
+                    <TextBlock Text="Telemetry source" FontSize="15" FontWeight="SemiBold" Margin="0,28,0,8"/>
+                    <TextBlock x:Name="GpuSourceText" Text="NVIDIA NVML is optional. If the driver does not expose NVML, Windows performance counters are used as fallback." Foreground="#9294A3" TextWrapping="Wrap" FontSize="12"/>
                 </StackPanel>
             </Border>
         </Grid>
         <DockPanel Grid.Row="3" Margin="2,18,2,0">
-            <TextBlock Text="QUAKE LAUNCHER / BENCHMARK PREVIEW" Foreground="#686B7A" FontSize="10"/>
+            <TextBlock Text="QUAKE LAUNCHER / BENCHMARK V0.2" Foreground="#686B7A" FontSize="10"/>
             <TextBlock DockPanel.Dock="Right" Text="Windows x64" Foreground="#686B7A" FontSize="10"/>
         </DockPanel>
     </Grid>
