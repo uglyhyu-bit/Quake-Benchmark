@@ -65,7 +65,7 @@
                     <TextBlock Text="PresentMon.exe" Foreground="#A5A6B4" FontSize="11"/>
                     <DockPanel Margin="0,4,0,8">
                         <Button DockPanel.Dock="Right" Content="Browse" Click="BrowsePresentMon_Click" Padding="10,6" Margin="6,0,0,0" Background="#292B3A" Foreground="#E8E8F0" BorderThickness="0"/>
-                        <TextBox x:Name="PresentMonPathText" Text="PresentMon-2.3.1-x64.exe" Padding="8,6" Background="#222430" Foreground="#E8E8F0" BorderBrush="#393B4B"/>
+                        <TextBox x:Name="PresentMonPathText" Text="PresentMon-2.6.1-x64.exe" Padding="8,6" Background="#222430" Foreground="#E8E8F0" BorderBrush="#393B4B"/>
                     </DockPanel>
                     <TextBlock Text="Game executable" Foreground="#A5A6B4" FontSize="11"/>
                     <DockPanel Margin="0,4,0,10">
