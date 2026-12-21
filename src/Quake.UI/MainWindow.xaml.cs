@@ -7,6 +7,7 @@ public partial class MainWindow : System.Windows.Window
 {
     private readonly SystemTelemetry _telemetry = new();
     private readonly BenchmarkRecorder _recorder = new();
+    private readonly PresentMonCapture _presentMon = new();
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
 
     public MainWindow()
@@ -14,7 +15,7 @@ public partial class MainWindow : System.Windows.Window
         InitializeComponent();
         _timer.Tick += (_, _) => RefreshTelemetry();
         Loaded += (_, _) => { RefreshTelemetry(); _timer.Start(); };
-        Closed += (_, _) => { _timer.Stop(); _telemetry.Dispose(); };
+        Closed += (_, _) => { _timer.Stop(); _telemetry.Dispose(); _presentMon.Dispose(); };
     }
 
     private void RefreshTelemetry()
@@ -88,6 +89,67 @@ public partial class MainWindow : System.Windows.Window
         catch (Exception ex)
         {
             BenchmarkStatusText.Text = $"Export failed: {ex.Message}";
+        }
+    }
+
+    private void BrowsePresentMon_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog { Filter = "PresentMon executable (*.exe)|*.exe|All files (*.*)|*.*", Title = "Select PresentMon executable" };
+        if (dialog.ShowDialog(this) == true) PresentMonPathText.Text = dialog.FileName;
+    }
+
+    private void BrowseGame_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog { Filter = "Game executable (*.exe)|*.exe|All files (*.*)|*.*", Title = "Select game executable" };
+        if (dialog.ShowDialog(this) == true) GamePathText.Text = dialog.FileName;
+    }
+
+    private async void FrameCaptureButton_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (!_presentMon.IsRunning)
+        {
+            var presentMonPath = PresentMonPathText.Text.Trim();
+            if (!System.IO.Path.IsPathRooted(presentMonPath))
+                presentMonPath = System.IO.Path.Combine(AppContext.BaseDirectory, presentMonPath);
+            var gamePath = GamePathText.Text.Trim();
+            var dialog = new Microsoft.Win32.SaveFileDialog
+            {
+                Title = "Save PresentMon frame capture",
+                FileName = $"Quake-Frames-{DateTime.Now:yyyyMMdd-HHmmss}.csv",
+                Filter = "CSV file (*.csv)|*.csv",
+                DefaultExt = ".csv"
+            };
+            if (dialog.ShowDialog(this) != true) return;
+            try
+            {
+                _presentMon.Start(presentMonPath, gamePath, dialog.FileName);
+                FrameCaptureButton.Content = "Stop frame capture";
+                FrameCaptureStatusText.Text = "Capturing frame presentations… Keep the game running while testing.";
+                FrameSummaryText.Text = "FPS — · 1% Low — · Frame Time —";
+            }
+            catch (Exception ex)
+            {
+                FrameCaptureStatusText.Text = $"Capture could not start: {ex.Message}";
+            }
+            return;
+        }
+
+        FrameCaptureButton.IsEnabled = false;
+        FrameCaptureStatusText.Text = "Stopping PresentMon and analysing frames…";
+        try
+        {
+            var result = await _presentMon.StopAsync();
+            FrameSummaryText.Text = $"Average FPS {result.AverageFps:0.0} · 1% Low {result.OnePercentLowFps:0.0} · Average frame {result.AverageFrameTimeMs:0.00} ms";
+            FrameCaptureStatusText.Text = $"Captured {result.FrameCount:N0} frames. CSV: {result.CsvPath}";
+        }
+        catch (Exception ex)
+        {
+            FrameCaptureStatusText.Text = $"Capture analysis failed: {ex.Message}";
+        }
+        finally
+        {
+            FrameCaptureButton.Content = "Start frame capture";
+            FrameCaptureButton.IsEnabled = true;
         }
     }
 }
