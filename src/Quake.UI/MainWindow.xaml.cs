@@ -63,6 +63,28 @@ public partial class MainWindow : System.Windows.Window
         }
     }
 
+    private void ScanGameProcesses_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        try
+        {
+            var candidates = GameProcessDiscovery.FindCandidates();
+            if (candidates.Count == 0)
+            {
+                GameProcessStatusText.Text = "No matching process found. Start VODKA / the game, then scan again.";
+                GameProcessListText.Text = "Checked process-name hints: VODKA, LARP and GTA.";
+                return;
+            }
+
+            GameProcessStatusText.Text = $"Found {candidates.Count} matching process(es).";
+            GameProcessListText.Text = string.Join("\\n\\n", candidates.Select(p =>
+                $"{p.ProcessName} · PID {p.ProcessId}\\n{p.ExecutablePath ?? "Executable path unavailable (Windows access restriction)."}"));
+        }
+        catch (Exception ex)
+        {
+            GameProcessStatusText.Text = $"Process scan failed: {ex.Message}";
+        }
+    }
+
     private void RecordButton_Click(object sender, System.Windows.RoutedEventArgs e)
     {
         if (_recorder.IsRecording)
