@@ -65,7 +65,7 @@ public sealed class SystemTelemetry : IDisposable
         }
 
         return new TelemetrySnapshot(
-            Math.Clamp(cpu, 0, 100),
+            cpu < 0 ? -1 : Math.Clamp(cpu, 0, 100),
             cores.Select(x => x < 0 ? -1 : Math.Clamp(x, 0, 100)).ToArray(),
             (memory.TotalPhysical - memory.AvailablePhysical) / 1073741824d,
             memory.TotalPhysical / 1073741824d,
