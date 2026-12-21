@@ -1,0 +1,13 @@
+<Application x:Class="Quake.UI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <Color x:Key="BackgroundColor">#101116</Color>
+        <Color x:Key="SurfaceColor">#191B24</Color>
+        <Color x:Key="AccentColor">#8B7CFF</Color>
+        <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}" />
+        <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+        <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+    </Application.Resources>
+</Application>
