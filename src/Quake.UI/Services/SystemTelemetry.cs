@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Diagnostics.PerformanceCounter;
 
 namespace Quake.UI.Services;
 
