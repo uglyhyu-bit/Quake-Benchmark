@@ -15,6 +15,7 @@ public sealed record TelemetrySnapshot(
     string GpuStatus,
     double DxgiLocalBudgetGb,
     double DxgiLocalUsageGb,
+    double DxgiLocalAvailableForReservationGb,
     double DxgiNonLocalBudgetGb,
     double DxgiNonLocalUsageGb,
     string DxgiAdapterName,
@@ -78,7 +79,7 @@ public sealed class SystemTelemetry : IDisposable
             (memory.TotalPhysical - memory.AvailablePhysical) / 1073741824d,
             memory.TotalPhysical / 1073741824d,
             gpu, vramUsed, vramTotal, temperature, clock, status,
-            localMemory.BudgetGb, localMemory.CurrentUsageGb,
+            localMemory.BudgetGb, localMemory.CurrentUsageGb, localMemory.AvailableForReservationGb,
             nonLocalMemory.BudgetGb, nonLocalMemory.CurrentUsageGb,
             localMemory.AdapterName, DateTime.Now);
     }
