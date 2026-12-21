@@ -45,6 +45,15 @@ public partial class MainWindow : System.Windows.Window
                 : $"DXGI local VRAM budget: {data.DxgiLocalUsageGb:0.00} / {data.DxgiLocalBudgetGb:0.00} GB used · available for reservation {data.DxgiLocalAvailableForReservationGb:0.00} GB\n{data.DxgiAdapterName}";
             CoreText.Text = data.CorePercent.Length == 0 ? "Per-core readings unavailable" :
                 string.Join("   ", data.CorePercent.Select((value, index) => $"C{index}: {(value < 0 ? "—" : $"{value:0}%")}"));
+            var diagnosis = PerformanceDiagnostics.Analyse(data);
+            DiagnosticsHeadlineText.Text = diagnosis.Headline;
+            DiagnosticsDetailsText.Text = diagnosis.Details;
+            DiagnosticsHeadlineText.Foreground = diagnosis.Severity switch
+            {
+                "warning" => new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(255, 174, 112)),
+                "good" => new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(139, 218, 173)),
+                _ => new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(197, 193, 255))
+            };
             UpdatedText.Text = $"Updated {data.SampledAt:HH:mm:ss}";
         }
         catch (Exception ex)
