@@ -64,10 +64,12 @@ internal sealed class NvmlTelemetry : IDisposable
             _getClock = Load<GetClockDelegate>("nvmlDeviceGetClockInfo");
             _getMemory = Load<GetMemoryDelegate>("nvmlDeviceGetMemoryInfo");
 
-            if (init() != 0 || getDevice(0, out _device) != 0)
+            if (init() != 0)
                 return;
 
             _initialized = true;
+            if (getDevice(0, out _device) != 0)
+                _device = IntPtr.Zero;
         }
         catch
         {
@@ -88,24 +90,24 @@ internal sealed class NvmlTelemetry : IDisposable
         var success = false;
         try
         {
-            if (_getUtilization?.Invoke(_device, out var utilization) == 0)
+            if (_getUtilization is not null && _getUtilization(_device, out var utilization) == 0)
             {
                 gpuPercent = Math.Clamp(utilization.Gpu, 0, 100);
                 success = true;
             }
 
-            if (_getMemory?.Invoke(_device, out var memory) == 0)
+            if (_getMemory is not null && _getMemory(_device, out var memory) == 0)
             {
                 usedGb = memory.Used / 1073741824d;
                 totalGb = memory.Total / 1073741824d;
                 success = true;
             }
 
-            if (_getTemperature?.Invoke(_device, 0, out var temperature) == 0)
+            if (_getTemperature is not null && _getTemperature(_device, 0, out var temperature) == 0)
                 temperatureC = temperature;
 
             // NVML_CLOCK_GRAPHICS = 0
-            if (_getClock?.Invoke(_device, 0, out var clock) == 0)
+            if (_getClock is not null && _getClock(_device, 0, out var clock) == 0)
                 graphicsClockMHz = clock;
         }
         catch
