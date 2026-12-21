@@ -1,32 +1,28 @@
 # Quake Launcher
 
-A Windows launcher and diagnostics toolkit focused on measurable performance improvements and smoother gameplay.
+Windows launcher and diagnostics toolkit focused on measurable performance and smoother gameplay.
 
-## Current milestone: Quake Benchmark v0.1
+## Benchmark v0.2
 
-Implemented in this milestone:
-- CPU total utilisation and per-logical-processor readings through Windows performance counters
-- System RAM usage through GlobalMemoryStatusEx
-- GPU 3D-engine activity and dedicated-memory readings when Windows exposes the relevant performance counters
-- Live WPF dashboard refreshing once per second
+- CPU total and per-logical-processor utilisation using Windows performance counters.
+- System RAM usage using GlobalMemoryStatusEx.
+- NVIDIA GPU utilisation, dedicated VRAM usage/total, GPU temperature and graphics clock through optional NVML dynamic loading.
+- Windows GPU Engine and GPU Adapter Memory counters as a fallback when NVML is unavailable.
+- Live WPF dashboard refreshing every second.
 
-Known limitations:
-- GPU engine counters can be absent or differ by driver; the dashboard shows a dash when unavailable.
-- Dedicated GPU memory counter instances are driver-dependent and the current preview reports the largest exposed instance, not a guaranteed per-process figure.
-- GPU temperature, clock speeds, exact DXGI budget, frame-time capture and 1% lows are not implemented yet.
-- This is a telemetry preview, not an FPS optimiser. It does not modify game files, drivers, power plans or process priorities.
+## Limitations
 
-## Technology
-- C# / .NET 10
-- WPF (Windows x64)
-- GitHub Actions
+- NVML is provided by the NVIDIA driver. If nvml.dll or an export is unavailable, the application falls back to Windows counters.
+- Windows GPU performance counters vary by driver and Windows build. Missing readings are shown as unavailable, not fabricated.
+- PresentMon FPS/frame-time capture, DXGI budget reporting, multi-adapter selection and VODKA launch integration are not implemented yet.
+- This is a monitoring tool, not a magical FPS booster. It does not modify game files, drivers, power plans or process priorities.
 
 ## Build
-Open `QuakeLauncher.sln` in Visual Studio 2022 with the .NET 10 SDK and the .NET desktop development workload, or run:
+
+Open `QuakeLauncher.sln` in Visual Studio 2022 with the .NET 10 SDK and .NET desktop development workload, or run:
 
 ```powershell
 dotnet build QuakeLauncher.sln -c Release
 ```
 
-## Next
-Add NVIDIA NVML/DXGI adapter telemetry, then PresentMon-based FPS and frame-time capture, followed by verified VODKA launch integration.
+GitHub Actions publishes a self-contained Windows x64 artifact on pushes to `main`.
