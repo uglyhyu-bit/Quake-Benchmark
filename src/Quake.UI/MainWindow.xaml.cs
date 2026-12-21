@@ -40,6 +40,9 @@ public partial class MainWindow : System.Windows.Window
             RamDetail.Text = $"of {data.RamTotalGb:0.0} GB in use";
             GpuExtraText.Text = $"Temperature: {(data.GpuTemperatureC < 0 ? "unavailable" : $"{data.GpuTemperatureC:0} °C")}    Graphics clock: {(data.GpuClockMHz < 0 ? "unavailable" : $"{data.GpuClockMHz:0} MHz")}";
             GpuSourceText.Text = data.GpuStatus;
+            DxgiMemoryText.Text = data.DxgiLocalBudgetGb < 0
+                ? "DXGI local VRAM budget: unavailable"
+                : $"DXGI local VRAM budget: {data.DxgiLocalUsageGb:0.00} / {data.DxgiLocalBudgetGb:0.00} GB used · available to reserve {Math.Max(0, data.DxgiLocalBudgetGb - data.DxgiLocalUsageGb):0.00} GB\n{data.DxgiAdapterName}";
             CoreText.Text = data.CorePercent.Length == 0 ? "Per-core readings unavailable" :
                 string.Join("   ", data.CorePercent.Select((value, index) => $"C{index}: {(value < 0 ? "—" : $"{value:0}%")}"));
             UpdatedText.Text = $"Updated {data.SampledAt:HH:mm:ss}";
