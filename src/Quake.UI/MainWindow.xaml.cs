@@ -139,7 +139,7 @@ public partial class MainWindow : System.Windows.Window
         try
         {
             var result = await _presentMon.StopAsync();
-            FrameSummaryText.Text = $"Average FPS {result.AverageFps:0.0} · 1% Low {result.OnePercentLowFps:0.0} · Average frame {result.AverageFrameTimeMs:0.00} ms";
+            FrameSummaryText.Text = $"Average FPS {result.AverageFps:0.0} · 1% Low {result.OnePercentLowFps:0.0}\nAverage frame {result.AverageFrameTimeMs:0.00} ms · P99 frame {result.P99FrameTimeMs:0.00} ms";
             FrameCaptureStatusText.Text = $"Captured {result.FrameCount:N0} frames. CSV: {result.CsvPath}";
         }
         catch (Exception ex)
