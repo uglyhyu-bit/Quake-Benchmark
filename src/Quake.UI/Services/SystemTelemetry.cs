@@ -13,6 +13,11 @@ public sealed record TelemetrySnapshot(
     double GpuTemperatureC,
     double GpuClockMHz,
     string GpuStatus,
+    double DxgiLocalBudgetGb,
+    double DxgiLocalUsageGb,
+    double DxgiNonLocalBudgetGb,
+    double DxgiNonLocalUsageGb,
+    string DxgiAdapterName,
     DateTime SampledAt);
 
 public sealed class SystemTelemetry : IDisposable
@@ -22,6 +27,7 @@ public sealed class SystemTelemetry : IDisposable
     private readonly List<PerformanceCounter> _gpu3d = [];
     private readonly List<PerformanceCounter> _gpuMemory = [];
     private readonly NvmlTelemetry _nvml = new();
+    private readonly DxgiMemoryTelemetry _dxgi = new();
     private bool _disposed;
 
     public SystemTelemetry()
@@ -64,12 +70,17 @@ public sealed class SystemTelemetry : IDisposable
             temperature = clock = -1;
         }
 
+        _dxgi.TryRead(out var localMemory, out var nonLocalMemory);
+
         return new TelemetrySnapshot(
             cpu < 0 ? -1 : Math.Clamp(cpu, 0, 100),
             cores.Select(x => x < 0 ? -1 : Math.Clamp(x, 0, 100)).ToArray(),
             (memory.TotalPhysical - memory.AvailablePhysical) / 1073741824d,
             memory.TotalPhysical / 1073741824d,
-            gpu, vramUsed, vramTotal, temperature, clock, status, DateTime.Now);
+            gpu, vramUsed, vramTotal, temperature, clock, status,
+            localMemory.BudgetGb, localMemory.CurrentUsageGb,
+            nonLocalMemory.BudgetGb, nonLocalMemory.CurrentUsageGb,
+            localMemory.AdapterName, DateTime.Now);
     }
 
     private void TryCreateGpuCounters()
@@ -145,6 +156,7 @@ public sealed class SystemTelemetry : IDisposable
         foreach (var counter in _gpu3d) counter.Dispose();
         foreach (var counter in _gpuMemory) counter.Dispose();
         _nvml.Dispose();
+        _dxgi.Dispose();
     }
 }
 
