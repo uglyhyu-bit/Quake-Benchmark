@@ -84,7 +84,7 @@ public sealed class PresentMonCapture : IDisposable
         if (frameTimes.Count == 0) throw new InvalidDataException("No valid frame-time samples were found in the capture.");
         var sorted = frameTimes.OrderBy(x => x).ToArray();
         var averageFrameTime = frameTimes.Average();
-        var fps = frameTimes.Select(ms => 1000d / ms).Average();
+        var fps = 1000d / averageFrameTime;
         var slowestCount = Math.Max(1, (int)Math.Ceiling(frameTimes.Count * 0.01));
         var onePercentLow = frameTimes.OrderByDescending(ms => ms).Take(slowestCount).Select(ms => 1000d / ms).Average();
         var p99Index = Math.Clamp((int)Math.Ceiling(sorted.Length * 0.99) - 1, 0, sorted.Length - 1);
