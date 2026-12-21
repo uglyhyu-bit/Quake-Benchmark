@@ -11,6 +11,11 @@ public sealed record FrameCaptureSummary(
     double OnePercentLowFps,
     double AverageFrameTimeMs,
     double P99FrameTimeMs,
+    double MedianFrameTimeMs,
+    double WorstFrameTimeMs,
+    int StutterFrameCount,
+    double StutterPercent,
+    string StutterAssessment,
     string CsvPath);
 
 public sealed class PresentMonCapture : IDisposable
@@ -106,8 +111,23 @@ public sealed class PresentMonCapture : IDisposable
         var slowestCount = Math.Max(1, (int)Math.Ceiling(frameTimes.Count * 0.01));
         var onePercentLow = frameTimes.OrderByDescending(ms => ms).Take(slowestCount).Select(ms => 1000d / ms).Average();
         var p99Index = Math.Clamp((int)Math.Ceiling(sorted.Length * 0.99) - 1, 0, sorted.Length - 1);
+        var median = sorted.Length % 2 == 0
+            ? (sorted[sorted.Length / 2 - 1] + sorted[sorted.Length / 2]) / 2d
+            : sorted[sorted.Length / 2];
+        // A stutter candidate is a frame interval above both 33.3 ms and twice
+        // the capture's median. This is a practical heuristic, not a universal definition.
+        var stutterThresholdMs = Math.Max(33.3, median * 2d);
+        var stutterFrames = frameTimes.Count(ms => ms > stutterThresholdMs);
+        var stutterPercent = stutterFrames * 100d / frameTimes.Count;
+        var worst = sorted[^1];
+        var assessment = stutterFrames == 0
+            ? "No major frame-time spikes detected by the current threshold."
+            : stutterPercent >= 5
+                ? $"Frequent frame-time spikes: {stutterFrames:N0} frames ({stutterPercent:0.0}%) exceeded {stutterThresholdMs:0.0} ms."
+                : $"Occasional frame-time spikes: {stutterFrames:N0} frames ({stutterPercent:0.0}%) exceeded {stutterThresholdMs:0.0} ms.";
 
-        return new FrameCaptureSummary(frameTimes.Count, fps, onePercentLow, averageFrameTime, sorted[p99Index], path);
+        return new FrameCaptureSummary(frameTimes.Count, fps, onePercentLow, averageFrameTime,
+            sorted[p99Index], median, worst, stutterFrames, stutterPercent, assessment, path);
     }
 
     private static List<string> ParseCsvLine(string line)
