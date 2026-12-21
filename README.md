@@ -2,7 +2,7 @@
 
 Windows launcher and diagnostics toolkit focused on measurable performance and smoother gameplay.
 
-## Benchmark v0.5
+## Benchmark v0.7
 
 - CPU total and per-logical-processor utilisation using Windows performance counters.
 - System RAM usage using GlobalMemoryStatusEx.
@@ -12,7 +12,9 @@ Windows launcher and diagnostics toolkit focused on measurable performance and s
 - Optional benchmark session recording at one sample per second.
 - CSV export with timestamp, CPU/per-core load, GPU load, VRAM, GPU temperature/clock and system RAM.
 - PresentMon 2.6.1 frame capture for a selected game executable.
-- Per-capture summary: average FPS, 1% Low FPS, average frame time and 99th-percentile frame time.
+- Per-capture summary: average FPS, 1% Low FPS, average and median frame time, P99 and worst frame time.
+- Frame-time spike detection: counts intervals above max(33.3 ms, 2× median frame time), with frequency assessment.
+- Clear caveat that spike detection is a heuristic; it identifies bad frame intervals but does not claim a specific hardware cause.
 - DXGI local and non-local segment memory budget, current usage and available-for-reservation readings for the NVIDIA adapter.
 - DXGI memory budget and usage included in the live dashboard and benchmark CSV.
 - The Windows build bundles the official PresentMon command-line executable.
@@ -27,7 +29,7 @@ Windows launcher and diagnostics toolkit focused on measurable performance and s
 
 ## PresentMon capture
 
-The app starts PresentMon for the selected game process and saves its raw frame CSV. The summary uses MsBetweenPresents when available (falling back to MsBetweenDisplayChange). Average FPS is calculated as 1000 divided by mean frame time; 1% Low is the average FPS of the slowest 1% of captured frame intervals. The bundled PresentMon executable is from the official GameTechDev/PresentMon v2.6.1 release, licensed under MIT.
+The app starts PresentMon for the selected game process and saves its raw frame CSV. The summary uses MsBetweenPresents when available (falling back to MsBetweenDisplayChange). It calculates the median, P99, worst frame time and counts stutter candidates above max(33.3 ms, twice the median). This threshold is a practical heuristic and should be compared across repeatable gameplay captures; it does not identify a root cause on its own. Average FPS is calculated as 1000 divided by mean frame time; 1% Low is the average FPS of the slowest 1% of captured frame intervals. The bundled PresentMon executable is from the official GameTechDev/PresentMon v2.6.1 release, licensed under MIT.
 
 ## Build
 
