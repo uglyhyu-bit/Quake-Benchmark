@@ -13,7 +13,7 @@ Windows launcher and diagnostics toolkit focused on measurable performance and s
 - CSV export with timestamp, CPU/per-core load, GPU load, VRAM, GPU temperature/clock and system RAM.
 - PresentMon 2.6.1 frame capture for a selected game executable.
 - Per-capture summary: average FPS, 1% Low FPS, average frame time and 99th-percentile frame time.
-- DXGI local and non-local segment memory budget and current-usage readings for the NVIDIA adapter.
+- DXGI local and non-local segment memory budget, current usage and available-for-reservation readings for the NVIDIA adapter.
 - DXGI memory budget and usage included in the live dashboard and benchmark CSV.
 - The Windows build bundles the official PresentMon command-line executable.
 
