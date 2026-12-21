@@ -10,6 +10,8 @@ public sealed record TelemetrySnapshot(
     double GpuPercent,
     double VramUsedGb,
     double VramTotalGb,
+    double GpuTemperatureC,
+    double GpuClockMHz,
     string GpuStatus,
     DateTime SampledAt);
 
@@ -19,6 +21,7 @@ public sealed class SystemTelemetry : IDisposable
     private readonly PerformanceCounter[] _cores;
     private readonly List<PerformanceCounter> _gpu3d = [];
     private readonly List<PerformanceCounter> _gpuMemory = [];
+    private readonly NvmlTelemetry _nvml = new();
     private bool _disposed;
 
     public SystemTelemetry()
@@ -27,8 +30,7 @@ public sealed class SystemTelemetry : IDisposable
         {
             _cpu = new PerformanceCounter("Processor", "% Processor Time", "_Total", true);
             _ = _cpu.NextValue();
-            var count = Environment.ProcessorCount;
-            _cores = Enumerable.Range(0, count).Select(i =>
+            _cores = Enumerable.Range(0, Environment.ProcessorCount).Select(i =>
             {
                 var counter = new PerformanceCounter("Processor", "% Processor Time", i.ToString(), true);
                 _ = counter.NextValue();
@@ -48,19 +50,26 @@ public sealed class SystemTelemetry : IDisposable
         var memory = NativeMemory.GetStatus();
         var cpu = SafeRead(_cpu);
         var cores = _cores.Select(SafeRead).ToArray();
-        var gpu = ReadGpuLoad();
-        var (vramUsed, vramTotal, status) = ReadGpuMemory();
+
+        double gpu, vramUsed, vramTotal, temperature, clock;
+        string status;
+        if (_nvml.TryRead(out gpu, out vramUsed, out vramTotal, out temperature, out clock))
+        {
+            status = "NVIDIA NVML";
+        }
+        else
+        {
+            gpu = ReadGpuLoad();
+            (vramUsed, vramTotal, status) = ReadGpuMemory();
+            temperature = clock = -1;
+        }
 
         return new TelemetrySnapshot(
             Math.Clamp(cpu, 0, 100),
-            cores.Select(x => Math.Clamp(x, 0, 100)).ToArray(),
+            cores.Select(x => x < 0 ? -1 : Math.Clamp(x, 0, 100)).ToArray(),
             (memory.TotalPhysical - memory.AvailablePhysical) / 1073741824d,
             memory.TotalPhysical / 1073741824d,
-            gpu,
-            vramUsed,
-            vramTotal,
-            status,
-            DateTime.Now);
+            gpu, vramUsed, vramTotal, temperature, clock, status, DateTime.Now);
     }
 
     private void TryCreateGpuCounters()
@@ -70,9 +79,7 @@ public sealed class SystemTelemetry : IDisposable
             var category = new PerformanceCounterCategory("GPU Engine");
             foreach (var instance in category.GetInstanceNames())
             {
-                if (!instance.Contains("engtype_3D", StringComparison.OrdinalIgnoreCase))
-                    continue;
-
+                if (!instance.Contains("engtype_3D", StringComparison.OrdinalIgnoreCase)) continue;
                 try
                 {
                     var counter = new PerformanceCounter("GPU Engine", "Utilization Percentage", instance, true);
@@ -104,33 +111,23 @@ public sealed class SystemTelemetry : IDisposable
     private double ReadGpuLoad()
     {
         if (_gpu3d.Count == 0) return -1;
-        try
-        {
-            // GPU Engine counters are per-engine. Sum 3D engine instances, capped at 100%.
-            var total = _gpu3d.Sum(SafeRead);
-            return Math.Clamp(total, 0, 100);
-        }
+        try { return Math.Clamp(_gpu3d.Sum(SafeRead), 0, 100); }
         catch { return -1; }
     }
 
     private (double Used, double Total, string Status) ReadGpuMemory()
     {
         if (_gpuMemory.Count == 0)
-            return (-1, -1, "GPU memory counters unavailable on this system");
+            return (-1, -1, "NVIDIA NVML and Windows GPU memory counters unavailable");
 
         try
         {
-            // Dedicated Usage instances are per adapter/process. Use the largest adapter instance
-            // rather than summing process instances, which would double-count shared usage.
             var bytes = _gpuMemory.Select(SafeRead).DefaultIfEmpty(-1).Max();
             return bytes < 0
                 ? (-1, -1, "GPU memory counters unavailable")
-                : (bytes / 1073741824d, -1, "Dedicated usage reported by Windows");
+                : (bytes / 1073741824d, -1, "Windows dedicated-memory counter; total unknown");
         }
-        catch
-        {
-            return (-1, -1, "GPU memory counters unavailable");
-        }
+        catch { return (-1, -1, "GPU memory counters unavailable"); }
     }
 
     private static double SafeRead(PerformanceCounter? counter)
@@ -147,6 +144,7 @@ public sealed class SystemTelemetry : IDisposable
         foreach (var counter in _cores) counter.Dispose();
         foreach (var counter in _gpu3d) counter.Dispose();
         foreach (var counter in _gpuMemory) counter.Dispose();
+        _nvml.Dispose();
     }
 }
 
