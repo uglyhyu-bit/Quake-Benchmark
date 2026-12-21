@@ -25,6 +25,11 @@ jobs:
       - name: Publish self-contained Windows x64
         run: dotnet publish src/Quake.UI/Quake.UI.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o artifacts/QuakeLauncher
 
+      - name: Bundle PresentMon 2.6.1
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/GameTechDev/PresentMon/releases/download/v2.6.1/PresentMon-2.6.1-x64.exe" -OutFile "artifacts/QuakeLauncher/PresentMon-2.6.1-x64.exe"
+
       - name: Upload build
         uses: actions/upload-artifact@v4
         with:
