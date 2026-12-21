@@ -79,7 +79,7 @@ public sealed class DxgiMemoryTelemetry : IDisposable
             try
             {
                 var adapterVtable = Marshal.ReadIntPtr(adapter);
-                var getDescPtr = Marshal.ReadIntPtr(adapterVtable, 10 * IntPtr.Size);
+                var getDescPtr = Marshal.ReadIntPtr(adapterVtable, 9 * IntPtr.Size);
                 var getDesc = Marshal.GetDelegateForFunctionPointer<GetDesc1Delegate>(getDescPtr);
                 if (getDesc(adapter, out var desc) < 0 || desc.VendorId != NvidiaVendorId) continue;
 
@@ -104,7 +104,7 @@ public sealed class DxgiMemoryTelemetry : IDisposable
         try
         {
             var vtable = Marshal.ReadIntPtr(_adapter3);
-            var methodPtr = Marshal.ReadIntPtr(vtable, 16 * IntPtr.Size);
+            var methodPtr = Marshal.ReadIntPtr(vtable, 13 * IntPtr.Size);
             var query = Marshal.GetDelegateForFunctionPointer<QueryVideoMemoryInfoDelegate>(methodPtr);
             if (query(_adapter3, 0, LocalSegmentGroup, out var l) < 0) return false;
             _ = query(_adapter3, 0, NonLocalSegmentGroup, out var n);
