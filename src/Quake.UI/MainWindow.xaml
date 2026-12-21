@@ -12,7 +12,7 @@
                 <TextBlock Text="Performance centre · Live diagnostics" Foreground="#9294A3" FontSize="13"/>
             </StackPanel>
             <Border DockPanel.Dock="Right" Background="#20212D" CornerRadius="14" Padding="14,8" VerticalAlignment="Center">
-                <TextBlock Text="BENCHMARK · V0.6" Foreground="#B9B3FF" FontSize="11" FontWeight="SemiBold"/>
+                <TextBlock Text="BENCHMARK · V0.7" Foreground="#B9B3FF" FontSize="11" FontWeight="SemiBold"/>
             </Border>
         </DockPanel>
         <Grid Grid.Row="2">
@@ -84,12 +84,13 @@
                     <Button x:Name="FrameCaptureButton" Content="Start frame capture" Click="FrameCaptureButton_Click" Padding="14,9" Background="#7567E8" Foreground="White" BorderThickness="0" HorizontalAlignment="Left"/>
                     <TextBlock x:Name="FrameCaptureStatusText" Text="PresentMon not configured" Foreground="#9294A3" FontSize="11" TextWrapping="Wrap" Margin="0,10,0,0"/>
                     <TextBlock x:Name="FrameSummaryText" Text="FPS — · 1% Low — · Frame Time —" Foreground="#C5C1FF" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    <TextBlock x:Name="FrameAnalysisText" Text="Frame-time spike analysis will appear after a capture." Foreground="#B7B8C5" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"/>
                                     </StackPanel>
                 </ScrollViewer>
             </Border>
         </Grid>
         <DockPanel Grid.Row="3" Margin="2,18,2,0">
-            <TextBlock Text="QUAKE LAUNCHER / BENCHMARK V0.6" Foreground="#686B7A" FontSize="10"/>
+            <TextBlock Text="QUAKE LAUNCHER / BENCHMARK V0.7" Foreground="#686B7A" FontSize="10"/>
             <TextBlock DockPanel.Dock="Right" Text="Windows x64" Foreground="#686B7A" FontSize="10"/>
         </DockPanel>
     </Grid>
