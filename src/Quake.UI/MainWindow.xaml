@@ -12,7 +12,7 @@
                 <TextBlock Text="Performance centre · Live diagnostics" Foreground="#9294A3" FontSize="13"/>
             </StackPanel>
             <Border DockPanel.Dock="Right" Background="#20212D" CornerRadius="14" Padding="14,8" VerticalAlignment="Center">
-                <TextBlock Text="BENCHMARK · V0.2" Foreground="#B9B3FF" FontSize="11" FontWeight="SemiBold"/>
+                <TextBlock Text="BENCHMARK · V0.3" Foreground="#B9B3FF" FontSize="11" FontWeight="SemiBold"/>
             </Border>
         </DockPanel>
         <Grid Grid.Row="2">
@@ -53,6 +53,13 @@
                     </Border>
                     <TextBlock Text="Telemetry source" FontSize="15" FontWeight="SemiBold" Margin="0,28,0,8"/>
                     <TextBlock x:Name="GpuSourceText" Text="NVIDIA NVML is optional. If the driver does not expose NVML, Windows performance counters are used as fallback." Foreground="#9294A3" TextWrapping="Wrap" FontSize="12"/>
+                    <TextBlock Text="Benchmark session" FontSize="15" FontWeight="SemiBold" Margin="0,24,0,8"/>
+                    <TextBlock x:Name="BenchmarkStatusText" Text="Not recording · 0 samples" Foreground="#9294A3" FontSize="12" Margin="0,0,0,12"/>
+                    <WrapPanel>
+                        <Button x:Name="RecordButton" Content="Start recording" Click="RecordButton_Click" Padding="14,9" Margin="0,0,8,0" Background="#7567E8" Foreground="White" BorderThickness="0"/>
+                        <Button x:Name="ExportButton" Content="Export CSV" Click="ExportButton_Click" Padding="14,9" Background="#292B3A" Foreground="#E8E8F0" BorderThickness="0" IsEnabled="False"/>
+                    </WrapPanel>
+                    <TextBlock Text="Records one sample per second. Export the session to CSV for comparing settings and diagnosing stutters." Foreground="#777A8B" TextWrapping="Wrap" FontSize="11" Margin="0,12,0,0"/>
                 </StackPanel>
             </Border>
         </Grid>
