@@ -12,7 +12,7 @@
                 <TextBlock Text="Performance centre · Live diagnostics" Foreground="#9294A3" FontSize="13"/>
             </StackPanel>
             <Border DockPanel.Dock="Right" Background="#20212D" CornerRadius="14" Padding="14,8" VerticalAlignment="Center">
-                <TextBlock Text="BENCHMARK · V0.7" Foreground="#B9B3FF" FontSize="11" FontWeight="SemiBold"/>
+                <TextBlock Text="BENCHMARK · V2.0 ROADMAP" Foreground="#B9B3FF" FontSize="11" FontWeight="SemiBold"/>
             </Border>
         </DockPanel>
         <Grid Grid.Row="2">
@@ -54,9 +54,12 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                     <TextBlock Text="Game integration" FontSize="19" FontWeight="SemiBold"/>
-                    <TextBlock Text="VODKA Launcher" FontSize="15" Margin="0,24,0,4"/>
+                    <TextBlock Text="VODKA / game process discovery" FontSize="15" Margin="0,24,0,8"/>
+                    <Button Content="Scan running game processes" Click="ScanGameProcesses_Click" Padding="12,8" HorizontalAlignment="Left" Background="#7567E8" Foreground="White" BorderThickness="0"/>
+                    <TextBlock x:Name="GameProcessStatusText" Text="Not scanned yet" Foreground="#E6B86C" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="GameProcessListText" Text="Scan to find running VODKA / LARP / GTA processes and executable paths." Foreground="#9294A3" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
                     <TextBlock Text="Not connected" Foreground="#E6B86C" FontSize="12"/>
-                    <TextBlock Text="We will add launch integration after verifying the supported command-line and configuration interfaces. Quake reads system telemetry and can capture per-frame presentation data with PresentMon." TextWrapping="Wrap" Foreground="#9294A3" Margin="0,14,0,0"/>
+                    <TextBlock Text="Quake can identify candidate VODKA / LARP / GTA processes and read their executable paths when Windows permits. This is discovery only: it does not inject into, modify, or control the game." TextWrapping="Wrap" Foreground="#9294A3" Margin="0,14,0,0"/>
                     <Border Background="#222430" CornerRadius="12" Padding="14" Margin="0,26,0,0">
                         <TextBlock Text="Safe mode: no automatic changes to game files, drivers, power settings or process priorities." Foreground="#B9B9C7" TextWrapping="Wrap" FontSize="12"/>
                     </Border>
@@ -90,7 +93,7 @@
             </Border>
         </Grid>
         <DockPanel Grid.Row="3" Margin="2,18,2,0">
-            <TextBlock Text="QUAKE LAUNCHER / BENCHMARK V0.7" Foreground="#686B7A" FontSize="10"/>
+            <TextBlock Text="QUAKE LAUNCHER / BENCHMARK V2.0 ROADMAP" Foreground="#686B7A" FontSize="10"/>
             <TextBlock DockPanel.Dock="Right" Text="Windows x64" Foreground="#686B7A" FontSize="10"/>
         </DockPanel>
     </Grid>
