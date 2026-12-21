@@ -76,8 +76,8 @@ public partial class MainWindow : System.Windows.Window
             }
 
             GameProcessStatusText.Text = $"Found {candidates.Count} matching process(es).";
-            GameProcessListText.Text = string.Join("\\n\\n", candidates.Select(p =>
-                $"{p.ProcessName} · PID {p.ProcessId}\\n{p.ExecutablePath ?? "Executable path unavailable (Windows access restriction)."}"));
+            GameProcessListText.Text = string.Join("\n\n", candidates.Select(p =>
+                $"{p.ProcessName} · PID {p.ProcessId}\n{p.ExecutablePath ?? "Executable path unavailable (Windows access restriction)."}"));
         }
         catch (Exception ex)
         {
