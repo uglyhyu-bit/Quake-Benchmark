@@ -2,7 +2,7 @@
 
 Windows launcher and diagnostics toolkit focused on measurable performance and smoother gameplay.
 
-## Benchmark v0.4
+## Benchmark v0.5
 
 - CPU total and per-logical-processor utilisation using Windows performance counters.
 - System RAM usage using GlobalMemoryStatusEx.
@@ -13,6 +13,8 @@ Windows launcher and diagnostics toolkit focused on measurable performance and s
 - CSV export with timestamp, CPU/per-core load, GPU load, VRAM, GPU temperature/clock and system RAM.
 - PresentMon 2.6.1 frame capture for a selected game executable.
 - Per-capture summary: average FPS, 1% Low FPS, average frame time and 99th-percentile frame time.
+- DXGI local and non-local segment memory budget and current-usage readings for the NVIDIA adapter.
+- DXGI memory budget and usage included in the live dashboard and benchmark CSV.
 - The Windows build bundles the official PresentMon command-line executable.
 
 ## Limitations
@@ -20,7 +22,7 @@ Windows launcher and diagnostics toolkit focused on measurable performance and s
 - NVML is provided by the NVIDIA driver. If nvml.dll or an export is unavailable, the application falls back to Windows counters.
 - Windows GPU performance counters vary by driver and Windows build. Missing readings are shown as unavailable, not fabricated.
 - PresentMon capture requires selecting the game executable. Frame metrics are based on PresentMon's per-frame CSV; they are not inferred from GPU load.
-- DXGI budget reporting, multi-adapter selection and VODKA launch integration are not implemented yet.
+- DXGI reports the budget provided by Windows for the selected NVIDIA adapter; it is not the card's physical VRAM capacity. Multi-adapter selection and VODKA launch integration are not implemented yet.
 - This is a monitoring tool, not a magical FPS booster. It does not modify game files, drivers, power plans or process priorities.
 
 ## PresentMon capture
