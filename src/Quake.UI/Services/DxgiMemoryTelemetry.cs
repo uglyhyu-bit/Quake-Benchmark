@@ -107,10 +107,9 @@ public sealed class DxgiMemoryTelemetry : IDisposable
             var methodPtr = Marshal.ReadIntPtr(vtable, 13 * IntPtr.Size);
             var query = Marshal.GetDelegateForFunctionPointer<QueryVideoMemoryInfoDelegate>(methodPtr);
             if (query(_adapter3, 0, LocalSegmentGroup, out var l) < 0) return false;
-            _ = query(_adapter3, 0, NonLocalSegmentGroup, out var n);
-
             local = Convert(l);
-            nonLocal = Convert(n);
+            if (query(_adapter3, 0, NonLocalSegmentGroup, out var n) >= 0)
+                nonLocal = Convert(n);
             return true;
         }
         catch { return false; }
